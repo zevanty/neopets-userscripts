@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Redirect to Classic UI
-// @version      1.0.12
+// @version      1.0.13
 // @author       zevanty
 // @description  Redirect the page to use classic UI. Note that some pages require Flash for it to work.
 // @include      /^https?:\/\/www.neopets.com\/?(index\.phtml)?$/
@@ -22,6 +22,7 @@
 // @include      /^https?:\/\/www\.neopets\.com\/water\/(index|index_ruins|fishing)\.phtml$/
 // @include      /^https?:\/\/www\.neopets\.com\/space\/(index|hangar|recreation)\.phtml$/
 // @include      /^https?:\/\/www\.neopets\.com\/shenkuu\/(index)\.phtml$/
+// @include      /^https?:\/\/www\.neopets\.com\/tropical\/(index)\.phtml$/
 // @include      /^https?:\/\/www\.neopets\.com\/winter\/(index|icecaves|terrormountain|wintercelebration)\.phtml$/
 // @include      /^https?:\/\/www\.neopets\.com\/worlds\/(index_geraptiku|index_kikolake|index_roo)\.phtml$/
 // @match        https://www.jellyneo.net/?go=dailies
@@ -80,7 +81,6 @@
 
     // Fix older news page on Classic UI
     else if (currUrl.includes('/nf.phtml/')) {
-
         let items = document.querySelectorAll('a[href*="/nf.phtml?"]');
         items.forEach(item => {
             let url = item.getAttribute('href');
@@ -90,6 +90,9 @@
 
             item.setAttribute('href', url.substring(0,index) + '/' + url.substring(index));
         });
+    }
+    else if (currUrl.includes('/nf.phtml?')) {
+        //Do nothing. Otherwise, it will continuously append the '/' to the end and reload.
     }
 
     // Faerie Caverns: don't redirect to Classic UI for premium users because
