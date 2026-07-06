@@ -55,6 +55,11 @@ This will automatically fill in the form for Guess the Weight of the Marrow with
 
 This will hide the "Stop Playing" button in Dice-A-Roo. It is helpful if you just want to mindlessly click the Roll button until you get the avatar.
 
+## Double or Nothing - Hide "Collect" and "Return" Buttons
+[userscript](double-or-nothing-hide-buttons.user.js)
+
+This will hide the "Collect" and "Return" buttons in Double or Nothing. It is helpful if you just want to mindlessly click the continue button until you reach a certain amount of points (you can configure it in the script yourself).
+
 ## Display SDB Item Names in a Textarea
 [userscript](sdb-item-names-textarea.user.js)
 
