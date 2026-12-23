@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Additional Navigations
-// @version      1.0.6
+// @version      2.0.0
 // @author       zevanty
 // @description  Add additional navigations (links) to pages except to shops for performance purposes.
 // @include      /^https:\/\/(www|ncmall)\.neopets\.com\//
@@ -10,6 +10,40 @@
 
 (function() {
     'use strict';
+
+    // ENTER YOUR PREFERRED PAGES HERE FOR NEW UI
+    let CUSTOM_PAGES_NEW_UI = [
+        // USE THE FORMAT: ['Name', 'URL path without the neopets.com domain', 'optional: full URL to an icon']
+        ['Altador Cup', 'altador/colosseum/', 'https://images.neopets.com/themes/h5/basic/images/altadorcup-icon.png'],
+        ['Faerie Festival', 'faeriefestival/', 'https://images.neopets.com/themes/h5/basic/images/faeriefestival-icon.png'],
+        ['Festival of Fears', 'festivaloffears/', 'https://images.neopets.com/themes/h5/basic/images/fof-icon.png'],
+        ['Festival of Neggs', 'neggfest/', 'https://images.neopets.com/themes/h5/basic/images/fon-icon.png'],
+        ['Neopies', 'neopies/', 'https://images.neopets.com/themes/h5/basic/images/neopies-icon.png'],
+        ['The Void Within', 'tvw/', 'https://images.neopets.com/themes/h5/basic/images/tvw-icon.png'],
+        ['Wheel of Celebration', 'np27birthday/', 'https://images.neopets.com/themes/h5/basic/images/birthday25-icon.png'],
+        ['Winter Starlight Celebration', 'winter/wintercelebration.phtml', 'https://images.neopets.com/themes/h5/basic/images/winterstarlight-icon.png'],
+    ];
+
+    // ENTER YOUR PREFERRED PAGES HERE FOR OLD UI. SAME FORMAT AS ABOVE. YOU CAN ALSO DIRECTLY ASSIGN IT TO BE THE SAME.
+    let CUSTOM_PAGES_OLD_UI = CUSTOM_PAGES_NEW_UI;
+    // If you want it to be different, comment or remove the previous line and uncomment the following:
+    /*
+    let CUSTOM_PAGES_NEW_UI = [
+        // USE THE FORMAT: ['Name', 'URL path without the neopets.com domain', 'full URL to an icon']
+        ['Altador Cup', 'altador/colosseum/', 'https://images.neopets.com/themes/h5/basic/images/altadorcup-icon.png'],
+        ['Faerie Festival', 'faeriefestival/', 'https://images.neopets.com/themes/h5/basic/images/faeriefestival-icon.png'],
+        ['Festival of Fears', 'festivaloffears/', 'https://images.neopets.com/themes/h5/basic/images/fof-icon.png'],
+        ['Festival of Neggs', 'neggfest/', 'https://images.neopets.com/themes/h5/basic/images/fon-icon.png'],
+        ['Neopies', 'neopies/', 'https://images.neopets.com/themes/h5/basic/images/neopies-icon.png'],
+        ['The Void Within', 'tvw/', 'https://images.neopets.com/themes/h5/basic/images/tvw-icon.png'],
+        ['Wheel of Celebration', 'np27birthday/', 'https://images.neopets.com/themes/h5/basic/images/birthday25-icon.png'],
+        ['Winter Starlight Celebration', 'winter/wintercelebration.phtml', 'https://images.neopets.com/themes/h5/basic/images/winterstarlight-icon.png'],
+    ];
+    */
+
+    // CHANGE DEFAULT ICON FOR NEW UI'S PREFERRED PAGES
+    const DEFAULT_NAV_ICON = 'https://images.neopets.com/neocircles/neo_star.gif';
+
     let head = document.getElementsByTagName('head')[0];
     if (head) {
         let style = document.createElement('style');
@@ -31,76 +65,29 @@
         if (newUI) {
             head.appendChild(style);
 
-            inventoryNewSubNav();
             quickrefNewProfileNav();
-            closetNewProfileNav();
             neodeckNewProfileNav();
+            customPagesNewNav();
         }
         else if (oldUI) {
             questlogOldNav();
-            currentPlotOldNav();
+            customPagesOldNav();
             quickStockOldSubNav();
             galleryOldSubNav();
             stampOldNav();
         }
 
         /**
-         * New UI: Add a quick link to Inventory in the left sub-navigation menu.
-         */
-        function inventoryNewSubNav() {
-            // For simplicity, use the same CSS classes as the NP navigation link.
-
-            let navInventoryTop = document.createElement('a');
-            navInventoryTop.setAttribute('href', 'https://www.neopets.com/inventory.phtml');
-
-            let navInventoryBlock = document.createElement('div');
-            navInventoryBlock.classList.add('navsub-np-meter__2020');
-
-            // To-Do: Figure out how to dynamically use the site theme's inventory icon instead of using the generic one.
-            let navInventoryIcon = document.createElement('div');
-            navInventoryIcon.classList.add('navsub-np-icon__2020', 'navsub-inventory-icon');
-
-            let navInventoryText = document.createElement('span');
-            navInventoryText.classList.add('np-text__2020');
-            navInventoryText.innerHTML = 'Inventory';
-
-            navInventoryBlock.appendChild(navInventoryIcon);
-            navInventoryBlock.appendChild(navInventoryText);
-            navInventoryTop.appendChild(navInventoryBlock);
-            newUI.insertBefore(navInventoryTop, newUI.firstChild);
-        }
-
-        /**
          * New UI: Replace profile dropdown's "My Pets" URL with the Quick Reference URL instead
          * because the Neopets logo URL already goes to the home page.
+         * Only applies to NC Mall as other pages have already been updated.
          */
         function quickrefNewProfileNav() {
-            let profilePetAnchor = document.querySelector('div#navprofiledropdown__2020 > ul > li > a');
-            profilePetAnchor.setAttribute('href', 'https://www.neopets.com/quickref.phtml');
-        }
-
-        /**
-         * New UI: Add Closet option in the profile dropdown's Inventory sectiion.
-         */
-        function closetNewProfileNav() {
-            let profileInventoryBlock = document.querySelector('div#profileInventorySection');
-
-            let navClosetTop = document.createElement('a');
-            navClosetTop.setAttribute('href', 'https://www.neopets.com/closet.phtml');
-
-            let navClosetBlock = document.createElement('li');
-            navClosetBlock.classList.add('profile-dropdown-subsection');
-
-            let navClosetIcon = document.createElement('div');
-            navClosetIcon.classList.add('nav-closet-icon', 'profile-dropdown-link-icon');
-
-            let navClosetText = document.createElement('h4');
-            navClosetText.innerHTML = 'Closet';
-
-            navClosetBlock.appendChild(navClosetIcon);
-            navClosetBlock.appendChild(navClosetText);
-            navClosetTop.appendChild(navClosetBlock);
-            profileInventoryBlock.appendChild(navClosetTop);
+            let currUrl = location.toString();
+            if (currUrl.includes('ncmall.neopets.com')) {
+                let profilePetAnchor = document.querySelector('div#navprofiledropdown__2020 > ul > li > a');
+                profilePetAnchor.setAttribute('href', 'https://www.neopets.com/quickref.phtml');
+            }
         }
 
         /**
@@ -128,6 +115,37 @@
         }
 
         /**
+         * New UI: Add custom links to the Explore dropdown
+         */
+        function customPagesNewNav() {
+            let urlPrefix = getUrlPrefix();
+            let navExploreBlock = document.querySelector('div#exploredropdown__2020 > ul');
+
+            CUSTOM_PAGES_NEW_UI.forEach(page => {
+                if (page[0] != '' && page[1] != '') {
+                    let iconUrlPath = (page.length > 2 && page[2] != '') ? page[2] : DEFAULT_NAV_ICON;
+
+                    let navPageLink = document.createElement('a');
+                    navPageLink.setAttribute('href', urlPrefix + page[1]);
+
+                    let navPageBlock = document.createElement('li');
+
+                    let navPageBlockIcon = document.createElement('div');
+                    navPageBlockIcon.classList.add('dropdown-icon');
+                    navPageBlockIcon.style.backgroundImage = 'url('+iconUrlPath+')';
+
+                    let navPageBlockName = document.createElement('h4');
+                    navPageBlockName.innerHTML = page[0];
+
+                    navPageBlock.appendChild(navPageBlockIcon);
+                    navPageBlock.appendChild(navPageBlockName);
+                    navPageLink.appendChild(navPageBlock);
+                    navExploreBlock.appendChild(navPageLink);
+                }
+            });
+        }
+
+        /**
          * Old UI: Add Quest Log to the Explore dropdown
          */
         function questlogOldNav() {
@@ -135,10 +153,14 @@
         }
 
         /**
-         * Old UI: Add the current plot to the Explore dropdown
+         * Old UI: Add custom links to the Explore dropdown
          */
-        function currentPlotOldNav() {
-            appendToExploreOldNav('The Void Within', 'tvw/');
+        function customPagesOldNav() {
+            CUSTOM_PAGES_OLD_UI.forEach(page => {
+                if (page[0] != '' && page[1] != '') {
+                    appendToExploreOldNav(page[0], page[1]);
+                }
+            });
         }
 
         /**
@@ -242,23 +264,28 @@
             }
         }
 
-        function appendToExploreOldNav(name, urlPath) {
+        function getUrlPrefix() {
             let urlPrefix = '/';
             let currUrl = location.toString();
             if (currUrl.startsWith('https://ncmall.neopets.com/')) {
                 urlPrefix = 'https://www.neopets.com/'
             }
+            return urlPrefix;
+        }
+
+        function appendToExploreOldNav(name, urlPath) {
+            let urlPrefix = getUrlPrefix();
 
             let navExploreBlock = document.querySelector('ul#template_nav > li:nth-of-type(4) > ul.dropdown');
 
-            let navCurrentPlotLink = document.createElement('a');
-            navCurrentPlotLink.setAttribute('href', urlPrefix + urlPath);
-            navCurrentPlotLink.innerHTML = '» ' + name;
+            let navPageLink = document.createElement('a');
+            navPageLink.setAttribute('href', urlPrefix + urlPath);
+            navPageLink.innerHTML = '» ' + name;
 
-            let navCurrentPlotBlock = document.createElement('li');
+            let navPageBlock = document.createElement('li');
 
-            navCurrentPlotBlock.appendChild(navCurrentPlotLink);
-            navExploreBlock.appendChild(navCurrentPlotBlock);
+            navPageBlock.appendChild(navPageLink);
+            navExploreBlock.appendChild(navPageBlock);
 
         }
 
