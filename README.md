@@ -60,6 +60,16 @@ This will hide the "Stop Playing" button in Dice-A-Roo. It is helpful if you jus
 
 This will hide the "Collect" and "Return" buttons in Double or Nothing. It is helpful if you just want to mindlessly click the continue button until you reach a certain amount of points (you can configure it in the script yourself).
 
+## Swashbuckling Academy - Free Training Alert
+[userscript](swashbuckling-free-training-alert.user.js)
+
+Displays a simple browser alert whenever a pet has free training at Swashbuckling Academy. Only works when visiting the _Courses_ page.
+
+## Change SDB Background Color Depending on Item Type Toggle
+[userscript](sdb-toggle-bg-color.user.js)
+
+This will change the SDB background color depending on the Item Type Toggle. Helpful for when you forgot which Item Type filter you are using.
+
 ## Display SDB Item Names in a Textarea
 [userscript](sdb-item-names-textarea.user.js)
 
