@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Redirect to Classic UI
-// @version      1.0.14
+// @version      2.0.0
 // @author       zevanty
 // @description  Redirect the page to use classic UI. Note that some pages require Flash for it to work.
 // @include      /^https?:\/\/www.neopets.com\/?(index\.phtml)?$/
@@ -134,12 +134,12 @@
         // Jelly World
         if (url.endsWith('/jelly/index.phtml/')) {
             attr = 'jellymap_Map';
-            fileName = 'jelly_2005_06.gif';
+            fileName = 'jelly/jelly_2005_06.gif';
         }
         // Kreludor
         else if (url.endsWith('/moon/index.phtml/')) {
             attr = 'moon';
-            fileName = 'kreludor_2005_01.gif';
+            fileName = 'moon/kreludor_2005_01.gif';
         }
         else {
             alert('ERROR! UNKNOWN URL');
